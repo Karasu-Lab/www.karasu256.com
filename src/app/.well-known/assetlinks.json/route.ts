@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { vercelProtectionBypassHeaders } from '@karasu-lab/utils/server';
+import { getServerConfig } from '@/lib/server-config';
 
 /**
  * Digital Asset Links statements for this host, which is the passkey RP ID,
@@ -11,8 +12,9 @@ import { vercelProtectionBypassHeaders } from '@karasu-lab/utils/server';
  */
 export async function GET() {
   try {
-    const res = await fetch(`${process.env.API_URL}/asset-links`, {
-      headers: vercelProtectionBypassHeaders(process.env.VERCEL_PROTECTION_BYPASS_SECRET),
+    const { apiUrl, vercelProtectionBypassSecret } = getServerConfig();
+    const res = await fetch(`${apiUrl}/asset-links`, {
+      headers: vercelProtectionBypassHeaders(vercelProtectionBypassSecret),
       cache: 'no-store',
     });
     if (!res.ok) return NextResponse.json({ error: 'upstream_error' }, { status: 502 });
