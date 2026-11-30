@@ -1,4 +1,4 @@
-name: WWW Deploy
+name: Www Deploy
 
 on:
   push:
