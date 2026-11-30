@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { AccountMenu, type CountryCode } from "@karasu-lab/ui";
-import {
-  getSignInUrl,
-  signOutAction,
-  setLocaleAction,
-} from "@karasu-lab/utils/server";
+import { type CountryCode } from "@karasu-lab/ui";
+import { getSignInUrl, setLocaleAction } from "@karasu-lab/utils/server";
+import { HeaderAccountMenu } from "@/components/header-account-menu";
 import { RefreshingHeader } from "@/components/refreshing-header";
 import { locales } from "@/i18n/locales";
 import { getServerConfig } from "@/lib/server-config";
@@ -40,10 +37,9 @@ const Header = async () => {
       currentLocale={currentLocale}
       onLocaleChange={setLocaleAction}
     >
-      <AccountMenu
+      <HeaderAccountMenu
         signInHref={signInUrl}
         settingsHref="/settings"
-        onSignOut={signOutAction}
         labels={{
           signIn: t("signIn"),
           settings: t("settings"),
