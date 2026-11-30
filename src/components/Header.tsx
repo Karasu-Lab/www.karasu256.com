@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Header as UiHeader, type CountryCode } from "@karasu-lab/ui";
+import { type CountryCode } from "@karasu-lab/ui";
 import { getSignInUrl, setLocaleAction } from "@karasu-lab/utils/server";
 import { HeaderAccountMenu } from "@/components/header-account-menu";
+import { RefreshingHeader } from "@/components/refreshing-header";
 import { locales } from "@/i18n/locales";
 import { getServerConfig } from "@/lib/server-config";
 
@@ -26,7 +27,7 @@ const Header = async () => {
   const currentLocale = await getLocale();
 
   return (
-    <UiHeader
+    <RefreshingHeader
       logo={
         <Link href="/" className="hover:text-gray-600 transition-colors">
           Karasu Lab
@@ -46,7 +47,7 @@ const Header = async () => {
         }}
         triggerAriaLabel={t("accountMenuLabel")}
       />
-    </UiHeader>
+    </RefreshingHeader>
   );
 };
 
