@@ -10,7 +10,17 @@
   "main": ".open-next/worker.js",
   "name": "www-karasu256-com",
   "preview_urls": true,
-  "previews": {},
+  "previews": {
+    "vars": {
+      "API_URL": "https://dev-api.karasu256.com",
+      "BASE_DOMAIN": "karasu256.com",
+      "CDN_URL": "https://dev-cdn.karasu256.com",
+      "NEXT_PUBLIC_ACCOUNTS_URL": "https://dev-accounts.karasu256.com",
+      "NEXT_PUBLIC_AUTH_API_URL": "https://dev-api-auth.karasu256.com",
+      "NEXT_PUBLIC_AUTH_URL": "https://dev-auth.karasu256.com",
+      "OAUTH_ISSUER_URL": "https://dev-api-auth.karasu256.com"
+    }
+  },
   "routes": [
     {
       "pattern": "www.karasu256.com",
@@ -20,5 +30,14 @@
       "pattern": "karasu256.com",
       "custom_domain": true
     }
-  ]
+  ],
+  "vars": {
+    "API_URL": "https://api.karasu256.com",
+    "BASE_DOMAIN": "karasu256.com",
+    "CDN_URL": "https://cdn.karasu256.com",
+    "NEXT_PUBLIC_ACCOUNTS_URL": "https://accounts.karasu256.com",
+    "NEXT_PUBLIC_AUTH_API_URL": "https://api-auth.karasu256.com",
+    "NEXT_PUBLIC_AUTH_URL": "https://auth.karasu256.com",
+    "OAUTH_ISSUER_URL": "https://api-auth.karasu256.com"
+  }
 }
