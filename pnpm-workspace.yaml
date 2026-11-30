@@ -1,24 +1,23 @@
 allowBuilds:
-  '@tailwindcss/oxide': true
+  "@tailwindcss/oxide": true
   sharp: true
   unrs-resolver: true
-  '@firebase/util': true
   protobufjs: true
   esbuild: true
   workerd: true
-  '@swc/core': true
+  "@swc/core": true
   simple-git-hooks: true
   core-js: true
-  '@parcel/watcher': true
+  "@parcel/watcher": true
   cpu-features: true
   ssh2: true
 overrides:
-  '@better-auth/passkey': ^1.7.12
-  '@better-auth/sso': ^1.7.12
+  "@better-auth/passkey": ^1.7.12
+  "@better-auth/sso": ^1.7.12
 # First-party packages are published and pinned within the same day by
 # design, so they can never satisfy pnpm's default minimum release age
 # at deploy time. Exempt the org's own scope; the policy still applies
 # to every third-party dependency.
 minimumReleaseAgeExclude:
-  - '@karasu-lab/*'
-  - '@karasu-lab/types@0.1.0-1950a9c'
+  - "@karasu-lab/*"
+  - "@karasu-lab/types@0.1.0-1950a9c"

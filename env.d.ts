@@ -1,4 +1,4 @@
-import type { NodeEnv } from '@karasu-lab/types';
+import type { NodeEnv } from "@karasu-lab/types";
 
 declare global {
   namespace NodeJS {
@@ -16,9 +16,6 @@ declare global {
        * `R2StorageProvider`'s props instead.
        */
       CDN_URL: string;
-      GOOGLE_CLOUD_PROJECT_ID: string;
-      FIREBASE_ADMIN_CLIENT_EMAIL: string;
-      FIREBASE_ADMIN_PRIVATE_KEY: string;
     }
   }
 }
