@@ -7,13 +7,9 @@
   "compatibility_flags": [
     "nodejs_compat"
   ],
-  "env": {
-    "dev": {
-      "name": "dev-www-karasu256-com"
-    }
-  },
   "main": ".open-next/worker.js",
   "name": "www-karasu256-com",
+  "preview_urls": true,
   "routes": [
     {
       "pattern": "www.karasu256.com",
