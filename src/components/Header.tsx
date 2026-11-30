@@ -1,14 +1,22 @@
-import Link from 'next/link';
-import { getLocale, getTranslations } from 'next-intl/server';
-import { Header as UiHeader, AccountMenu, type CountryCode } from '@karasu-lab/ui';
-import { getSignInUrl, signOutAction, setLocaleAction } from '@karasu-lab/utils/server';
-import { locales } from '@/i18n/locales';
-import { getServerConfig } from '@/lib/server-config';
+import Link from "next/link";
+import { getLocale, getTranslations } from "next-intl/server";
+import { AccountMenu, type CountryCode } from "@karasu-lab/ui";
+import {
+  getSignInUrl,
+  signOutAction,
+  setLocaleAction,
+} from "@karasu-lab/utils/server";
+import { RefreshingHeader } from "@/components/refreshing-header";
+import { locales } from "@/i18n/locales";
+import { getServerConfig } from "@/lib/server-config";
 
-const localeLabels: Record<(typeof locales)[number], { label: string; countryCode: CountryCode }> = {
-  ja: { label: '日本語', countryCode: 'JP' },
-  en: { label: 'English', countryCode: 'US' },
-  cn: { label: '中文', countryCode: 'CN' },
+const localeLabels: Record<
+  (typeof locales)[number],
+  { label: string; countryCode: CountryCode }
+> = {
+  ja: { label: "日本語", countryCode: "JP" },
+  en: { label: "English", countryCode: "US" },
+  cn: { label: "中文", countryCode: "CN" },
 };
 
 /**
@@ -18,11 +26,11 @@ const localeLabels: Record<(typeof locales)[number], { label: string; countryCod
  */
 const Header = async () => {
   const signInUrl = await getSignInUrl(getServerConfig().authUrl);
-  const t = await getTranslations('header');
+  const t = await getTranslations("header");
   const currentLocale = await getLocale();
 
   return (
-    <UiHeader
+    <RefreshingHeader
       logo={
         <Link href="/" className="hover:text-gray-600 transition-colors">
           Karasu Lab
@@ -36,10 +44,14 @@ const Header = async () => {
         signInHref={signInUrl}
         settingsHref="/settings"
         onSignOut={signOutAction}
-        labels={{ signIn: t('signIn'), settings: t('settings'), signOut: t('signOut') }}
-        triggerAriaLabel={t('accountMenuLabel')}
+        labels={{
+          signIn: t("signIn"),
+          settings: t("settings"),
+          signOut: t("signOut"),
+        }}
+        triggerAriaLabel={t("accountMenuLabel")}
       />
-    </UiHeader>
+    </RefreshingHeader>
   );
 };
 
