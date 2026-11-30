@@ -1,0 +1,47 @@
+name: Www Deploy
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  production:
+    if: github.ref_name == 'main'
+    environment: production
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Deploy the worker
+        uses: Karasu-Lab/WorkersDeploy@815f0a552fe911085a3e683060f36bf9febbad5c
+        with:
+          mode: production
+          worker-name: www-karasu256-com
+          vars-json: ${{ toJSON(vars) }}
+          secrets-json: ${{ toJSON(secrets) }}
+
+  preview:
+    if: github.ref_name != 'main'
+    environment: preview
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: read
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Deploy the worker
+        uses: Karasu-Lab/WorkersDeploy@815f0a552fe911085a3e683060f36bf9febbad5c
+        with:
+          mode: preview
+          worker-name: www-karasu256-com
+          vars-json: ${{ toJSON(vars) }}
+          secrets-json: ${{ toJSON(secrets) }}
