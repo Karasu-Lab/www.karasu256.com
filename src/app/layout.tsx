@@ -2,13 +2,14 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
 import { getLocale, getMessages, getTranslations } from 'next-intl/server';
-import { PopUpMenuProvider, R2StorageProvider, SessionProvider } from '@karasu-lab/ui';
 import { geistSans, geistMono, notoSansJP } from '@karasu-lab/ui/fonts';
 import { getSessionUser } from '@karasu-lab/utils/server';
 import { FeatureFlagsProvider } from '@karasu-lab/flags/server';
 import './globals.css';
+import { AppProviders } from '@/components/app-providers';
 import Header from '@/components/Header';
 import { appFlags, appFlagsSchema } from '@/lib/flags';
+import { getServerConfig } from '@/lib/server-config';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -48,7 +49,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const messages = await getMessages();
-  const sessionUser = await getSessionUser(process.env.NEXT_PUBLIC_AUTH_API_URL);
+  const sessionUser = await getSessionUser(getServerConfig().authApiUrl);
   const initialUser = sessionUser
     ? { uid: sessionUser.uid, iconUrl: sessionUser.image, displayName: sessionUser.name, email: sessionUser.email }
     : null;
@@ -58,14 +59,10 @@ export default async function RootLayout({
       <body className="min-h-full flex flex-col bg-background text-foreground antialiased" style={{ '--sidebar-top': '3rem' } as React.CSSProperties}>
         <NextIntlClientProvider messages={messages}>
           <FeatureFlagsProvider flags={appFlags} schema={appFlagsSchema}>
-            <SessionProvider baseURL={process.env.NEXT_PUBLIC_AUTH_API_URL} initialUser={initialUser}>
-              <R2StorageProvider imageApiUrl={process.env.CDN_URL!}>
-                <PopUpMenuProvider>
-                  <Header />
-                  <main className="flex-1 flex flex-col">{children}</main>
-                </PopUpMenuProvider>
-              </R2StorageProvider>
-            </SessionProvider>
+            <AppProviders initialUser={initialUser}>
+              <Header />
+              <main className="flex-1 flex flex-col">{children}</main>
+            </AppProviders>
           </FeatureFlagsProvider>
         </NextIntlClientProvider>
       </body>

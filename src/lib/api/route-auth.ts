@@ -1,8 +1,7 @@
 import { oauthProviderResourceClient } from '@better-auth/oauth-provider/resource-client';
 import { vercelProtectionBypassHeaders } from '@karasu-lab/utils/server';
 import { createRouteAuth } from '@karasu-lab/utils/server/route-guards';
-
-const OAUTH_ISSUER = `${process.env.OAUTH_ISSUER_URL}/api/auth`;
+import { getServerConfig } from '@/lib/server-config';
 
 const resourceClient = oauthProviderResourceClient();
 
@@ -13,9 +12,10 @@ interface VerifiedApiKey {
 
 async function validateApiKey(token: string): Promise<{ userId: string; permissionIds: string[] } | null> {
   try {
-    const res = await fetch(`${process.env.API_URL}/api-keys/verify`, {
+    const { apiUrl, vercelProtectionBypassSecret } = getServerConfig();
+    const res = await fetch(`${apiUrl}/api-keys/verify`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...vercelProtectionBypassHeaders(process.env.VERCEL_PROTECTION_BYPASS_SECRET) },
+      headers: { 'Content-Type': 'application/json', ...vercelProtectionBypassHeaders(vercelProtectionBypassSecret) },
       body: JSON.stringify({ key: token }),
       cache: 'no-store',
     });
@@ -29,9 +29,10 @@ async function validateApiKey(token: string): Promise<{ userId: string; permissi
 }
 async function validateOauthToken(token: string): Promise<{ userId: string; scopes: string[] } | null> {
   try {
+    const oauthIssuer = `${getServerConfig().oauthIssuerUrl}/api/auth`;
     const payload = await resourceClient.getActions().verifyBearerToken(token, {
-      verifyOptions: { audience: OAUTH_ISSUER, issuer: OAUTH_ISSUER },
-      jwksUrl: `${OAUTH_ISSUER}/jwks`,
+      verifyOptions: { audience: oauthIssuer, issuer: oauthIssuer },
+      jwksUrl: `${oauthIssuer}/jwks`,
     });
     if (!payload.sub) return null;
     const scopes = typeof payload.scope === 'string' ? payload.scope.split(' ') : [];

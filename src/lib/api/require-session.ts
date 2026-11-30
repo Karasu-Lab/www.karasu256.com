@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { getSessionUser, type SessionUser } from '@karasu-lab/utils/server';
+import { getServerConfig } from '@/lib/server-config';
 
 type SessionResult = { user: SessionUser; error: null } | { user: null; error: NextResponse };
 
@@ -11,7 +12,7 @@ type SessionResult = { user: SessionUser; error: null } | { user: null; error: N
  * All Route Handlers that require authentication must call this first.
  */
 export async function requireSession(): Promise<SessionResult> {
-  const user = await getSessionUser(process.env.NEXT_PUBLIC_AUTH_API_URL);
+  const user = await getSessionUser(getServerConfig().authApiUrl);
   if (!user) {
     return {
       user: null,

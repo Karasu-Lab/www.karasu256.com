@@ -1,11 +1,10 @@
 import { userProfileSchema, type UserProfile } from '@karasu-lab/types/shared';
 import { MissingEnvError, signRequest, vercelProtectionBypassHeaders } from '@karasu-lab/utils/server';
+import { getServerConfig } from '@/lib/server-config';
 
 async function internalProfileFetch(userId: string, init: { method: 'GET' | 'PATCH'; body?: string }): Promise<Response> {
-  const secret = process.env.INTERNAL_API_SECRET;
+  const { internalApiSecret: secret, authApiUrl, vercelProtectionBypassSecret } = getServerConfig();
   if (!secret) throw new MissingEnvError('INTERNAL_API_SECRET');
-  const authApiUrl = process.env.NEXT_PUBLIC_AUTH_API_URL;
-  if (!authApiUrl) throw new MissingEnvError('NEXT_PUBLIC_AUTH_API_URL');
 
   const url = `${authApiUrl}/api/internal/users/${encodeURIComponent(userId)}/profile`;
   return fetch(url, {
@@ -13,7 +12,7 @@ async function internalProfileFetch(userId: string, init: { method: 'GET' | 'PAT
     body: init.body,
     headers: {
       ...(init.body !== undefined ? { 'content-type': 'application/json' } : {}),
-      ...vercelProtectionBypassHeaders(process.env.VERCEL_PROTECTION_BYPASS_SECRET),
+      ...vercelProtectionBypassHeaders(vercelProtectionBypassSecret),
       ...signRequest({ secret, method: init.method, url, body: init.body }),
     },
     cache: 'no-store',
