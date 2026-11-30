@@ -1,0 +1,27 @@
+{
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "compatibility_date": "2025-06-24",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "env": {
+    "dev": {
+      "name": "dev-www-karasu256-com"
+    }
+  },
+  "main": ".open-next/worker.js",
+  "name": "www-karasu256-com",
+  "routes": [
+    {
+      "pattern": "www.karasu256.com",
+      "custom_domain": true
+    },
+    {
+      "pattern": "karasu256.com",
+      "custom_domain": true
+    }
+  ]
+}
