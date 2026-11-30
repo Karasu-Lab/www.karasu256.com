@@ -10,6 +10,7 @@
   "main": ".open-next/worker.js",
   "name": "www-karasu256-com",
   "preview_urls": true,
+  "previews": {},
   "routes": [
     {
       "pattern": "www.karasu256.com",
