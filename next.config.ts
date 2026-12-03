@@ -17,19 +17,6 @@ const nextConfig: NextConfig = {
    * where the existing fallback handling applies.
    */
   serverExternalPackages: ['@vercel/flags-core'],
-  async rewrites() {
-    const assetlinkHost = process.env.ASSETLINK_HOST;
-    if (!assetlinkHost) return { beforeFiles: [] };
-    return {
-      beforeFiles: [
-        {
-          source: '/.well-known/assetlinks.json',
-          has: [{ type: 'host', value: 'dev.karasu256.com' }],
-          destination: `https://${assetlinkHost}/asset-links`,
-        },
-      ],
-    };
-  },
 };
 
 export default withUi(withNextIntl(nextConfig));
