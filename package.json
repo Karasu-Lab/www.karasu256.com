@@ -13,7 +13,7 @@
   "dependencies": {
     "@base-ui/react": "^1.6.0",
     "@better-auth/oauth-provider": "^1.7.30",
-    "@flags-sdk/vercel": "^1.6.2",
+    "@flags-sdk/vercel": "^1.6.3",
     "@karasu-lab/api-permissions": "0.1.0-70bd6e4",
     "@karasu-lab/flags": "0.1.0-4c20155",
     "@karasu-lab/types": "0.1.0-80684cd",
@@ -28,9 +28,9 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "flags": "^4.6.1",
-    "lucide-react": "^1.88.0",
+    "lucide-react": "^1.91.0",
     "next": "16.5.1",
-    "next-intl": "^4.16.4",
+    "next-intl": "^4.17.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-icons": "^5.7.0",
@@ -41,18 +41,18 @@
   },
   "devDependencies": {
     "@next/eslint-plugin-next": "^16.5.1",
-    "@opennextjs/cloudflare": "^1.20.20",
-    "@playwright/test": "^1.65.2",
+    "@opennextjs/cloudflare": "^1.21.0",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@typescript-eslint/eslint-plugin": "^8.75.0",
-    "@typescript-eslint/parser": "^8.75.0",
+    "@typescript-eslint/eslint-plugin": "^8.76.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "eslint-plugin-import": "^2.31.0",
     "tailwindcss": "^4",
     "typescript": "^7",
-    "typescript-eslint": "^8.75.0",
-    "wrangler": "^4.171.1"
+    "typescript-eslint": "^8.76.0",
+    "wrangler": "^4.173.1"
   }
 }
